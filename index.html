@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devlope By Maruf</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+:root {
+    --primary-green: #4CAF50;
+    --background-light-blue: #e8f0f8;
+    --text-dark: #333;
+    --text-light: #fff;
+    --tile-background: #fff;
+    --tile-border-radius: 15px;
+    --tile-icon-bg: #4CAF50;
+    --tile-icon-color: #fff;
+    --tile-text-color: #333;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-light-blue);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+.container {
+    max-width: 400px;
+    margin: 0 auto;
+    background-color: var(--background-light-blue);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.user-info-section {
+    background-color: var(--primary-green);
+    color: var(--text-light);
+    padding: 20px 25px 80px 25px;
+    position: relative;
+    border-bottom-left-radius: 70px;
+    border-bottom-right-radius: 70px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    z-index: 1;
+}
+.profile-pic { 
+    width: 80px; 
+    height: 80px; 
+    border-radius: 50%; 
+    border: 3px solid var(--text-light); 
+    overflow: hidden; 
+    flex-shrink: 0; 
+}
+.profile-pic img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+}
+.user-details { 
+    display: flex; 
+    flex-direction: column; 
+    text-align: left; 
+    flex-grow: 1; 
+    line-height: 1.4; 
+}
+.user-details span { display: block; font-size: 1.1em; font-weight: 500; }
+.user-details .refer-code { font-size: 0.95em; opacity: 0.9; }
+.user-details .balance { font-size: 1em; font-weight: bold; display: flex; align-items: center; gap: 5px; }
+.grid-section { 
+    padding: 20px; 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 15px; 
+    margin-top: -50px; 
+    position: relative; 
+    z-index: 2; 
+}
+.grid-item {
+    background-color: var(--tile-background);
+    border-radius: var(--tile-border-radius);
+    padding: 15px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease-in-out;
+    cursor: pointer;
+    min-height: 100px;
+}
+.grid-item:active { transform: scale(0.98); }
+.grid-item .icon-wrapper {
+    background-color: var(--tile-icon-bg);
+    color: var(--tile-icon-color);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+.grid-item span { font-size: 0.9em; font-weight: 500; color: var(--tile-text-color); line-height: 1.2; }
+/* Pages */
+#task-page, #history-page, #profile-page, #withdraw-page, #top-users-page {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+    background-color: var(--background-light-blue);
+}
+#task-page h2, #history-page h2, #profile-page h2, #withdraw-page h2, #top-users-page h2 { margin-top: 10px; }
+#task-page .video-btn, #withdraw-submit-btn {
+    background-color: var(--primary-green);
+    color: var(--text-light);
+    padding: 15px;
+    width: 100%;
+    margin: 10px 0;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+#task-page .video-btn:hover, #withdraw-submit-btn:hover { background-color: #45a049; }
+#task-page #back-btn, #history-page #history-back-btn, #profile-page #profile-back-btn, #withdraw-page #withdraw-back-btn, #top-users-back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: var(--primary-green);
+    border: none;
+    color: var(--text-light);
+    padding: 10px 15px;
+    border-radius: 50%;
+    font-size: 1.2em;
+    cursor: pointer;
+}
+#countdown { font-size: 18px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<div class="container" id="dashboard">
+    <div class="user-info-section">
+        <div class="profile-pic">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/YouTube_icon_%282013-2017%29.png" alt="Profile Picture">
+        </div>
+        <div class="user-details">
+            <span>Account</span>
+            <span class="refer-code">Refer Code 1234</span>
+            <span class="balance"><i class="fas fa-wallet"></i> Balance: <span id="balance">0.00</span> ৳</span>
+        </div>
+    </div>
+    <div class="grid-section">
+        <div class="grid-item" id="start-task-btn">
+            <div class="icon-wrapper"><i class="fas fa-play"></i></div>
+            <span>Watch video</span>
+        </div>
+        <div class="grid-item" id="profile-btn">
+            <div class="icon-wrapper"><i class="fas fa-user"></i></div>
+            <span>Profile</span>
+        </div>
+        <div class="grid-item" onclick="alert('ভিডিও লাগবেই?🤡!')">
+            <div class="icon-wrapper"><i class="fas fa-video"></i></div>
+            <span>Work Video</span>
+        </div>
+        <div class="grid-item">
+            <div class="icon-wrapper"><i class="fas fa-chart-bar"></i></div>
+            <span>Top Users</span>
+        </div>
+        <div class="grid-item" id="withdraw-btn">
+            <div class="icon-wrapper"><i class="fas fa-dollar-sign"></i></div>
+            <span>Withdraw</span>
+        </div>
+        <div class="grid-item" id="history-btn">
+            <div class="icon-wrapper"><i class="fas fa-history"></i></div>
+            <span>History</span>
+        </div>
+        <div class="grid-item" onclick="alert('প্রতি ভিডিওতে ৩০ পয়সা পাবেন🤑৫০৳ হলেই উইথড্র!')">
+            <div class="icon-wrapper"><i class="fas fa-bell"></i></div>
+            <span>Notice</span>
+        </div>
+        <div class="grid-item" onclick="alert('!')">
+            <div class="icon-wrapper"><i class="fas fa-bullhorn"></i></div>
+            <span>Channel</span>
+        </div>
+        <div class="grid-item" onclick="alert('Support Clicked!')">
+            <div class="icon-wrapper"><i class="fas fa-life-ring"></i></div>
+            <span>Support</span>
+        </div>
+    </div>
+</div>
+
+<!-- Task Page -->
+<div id="task-page">
+    <button id="back-btn">🔙</button>
+    <h2>Watch Videos</h2>
+    <button class="video-btn" data-video="https://youtu.be/Scu3HpC5ucg?si=_0vjjEV_1gfDXWjg">Song No 1</button>
+    <button class="video-btn" data-video="https://youtu.be/8C6tMXVP95I?si=KyynpTppeD_WZw3o">Song No 2</button>
+    <button class="video-btn" data-video="https://youtu.be/3lws1R5ouPw?si=lcJyuF5bBTTI7z8i">Song No 3</button>
+    <button class="video-btn" data-video="https://youtu.be/pcLuOVYs_QQ?si=qF7wVEfWHqmiNSv7">Song No 4</button>
+    <button class="video-btn" data-video="https://youtu.be/88axFIzRAZA?si=a2_joAQAxDhwNEjr">Song No 5</button>
+    <iframe id="videoFrame" width="100%" height="200" style="display:none; margin-top:10px;" allowfullscreen></iframe>
+    <div id="countdown"></div>
+</div>
+
+<!-- History Page -->
+<div id="history-page">
+    <button id="history-back-btn">🔙</button>
+    <h2>Video History</h2>
+    <ul id="historyList"></ul>
+</div>
+
+<!-- Profile Page -->
+<div id="profile-page">
+    <button id="profile-back-btn">🔙</button>
+    <h2>👤 User Profile</h2>
+    <p><b>Balance:</b> <span id="profile-balance">0.00</span> ৳</p>
+    <p><b>Total Withdraws:</b> <span id="withdraw-count">0</span> বার</p>
+    <h3>Withdraw History</h3>
+    <ul id="withdraw-history" style="list-style:none; padding:0;"></ul>
+</div>
+
+<!-- Withdraw Page -->
+<div id="withdraw-page">
+    <button id="withdraw-back-btn">🔙</button>
+    <h2>💰 Withdraw</h2>
+    <p style="color:red; text-align:center;">⚠️ Bkash: Minimum 5৳ | Recharge: Minimum 20৳</p>
+    
+    <label for="payment-method">Payment Method:</label>
+    <select id="payment-method" style="padding:10px; width:100%; margin-bottom:10px;">
+        <option value="Bkash">Bkash</option>
+        <option value="Recharge">Recharge</option>
+    </select>
+    
+    <label for="withdraw-amount">Amount (৳):</label>
+    <input type="number" id="withdraw-amount" placeholder="Amount" style="padding:10px; width:100%; margin-bottom:10px;">
+
+    <label for="payment-number">Payment Number:</label>
+    <input type="text" id="payment-number" placeholder="Number" style="padding:10px; width:100%; margin-bottom:20px;">
+    
+    <button id="withdraw-submit-btn">Submit Withdraw</button>
+</div>
+
+<!-- Top Users Page -->
+<div id="top-users-page">
+    <button id="top-users-back-btn">🔙</button>
+    <h2>Top Users</h2>
+    <ul id="topUsersList" style="list-style:none; padding:0; margin-top:20px;"></ul>
+</div>
+
+<script>
+let videosWatched = JSON.parse(localStorage.getItem('videosWatched')) || [];
+let userBalance = parseFloat(localStorage.getItem('userBalance')) || 0;
+let withdrawHistory = JSON.parse(localStorage.getItem('withdrawHistory')) || [];
+let withdrawCount = parseInt(localStorage.getItem('withdrawCount')) || 0;
+
+function updateBalance(amount=0){
+    userBalance += amount;
+    localStorage.setItem('userBalance', userBalance.toFixed(2));
+    document.getElementById('balance').innerText = userBalance.toFixed(2);
+    document.getElementById('profile-balance').innerText = userBalance.toFixed(2);
+}
+updateBalance(0);
+
+function updateHistory(){
+    const historyList = document.getElementById('historyList');
+    historyList.innerHTML = '';
+    videosWatched.forEach((video,index)=>{
+        const li=document.createElement('li');
+        li.textContent=`ভিডিও ${index+1}: ${video}`;
+        historyList.appendChild(li);
+    });
+}
+
+function updateWithdrawHistory(){
+    const list = document.getElementById('withdraw-history');
+    list.innerHTML='';
+    withdrawHistory.forEach(item=>{
+        const li=document.createElement('li');
+        li.textContent=item;
+        list.appendChild(li);
+    });
+    document.getElementById('withdraw-count').innerText=withdrawCount;
+}
+
+// Dashboard buttons
+document.getElementById('start-task-btn').addEventListener('click',()=>{
+    document.getElementById('dashboard').style.display='none';
+    document.getElementById('task-page').style.display='flex';
+});
+
+document.getElementById('back-btn').addEventListener('click',()=>{
+    document.getElementById('task-page').style.display='none';
+    document.getElementById('dashboard').style.display='block';
+    clearInterval(window.countdownInterval);
+    document.getElementById('countdown').innerText="";
+    document.getElementById("videoFrame").style.display="none";
+    document.getElementById("videoFrame").src="";
+});
+
+document.getElementById('history-btn').addEventListener('click',()=>{
+    document.getElementById('dashboard').style.display='none';
+    document.getElementById('history-page').style.display='flex';
+    updateHistory();
+});
+document.getElementById('history-back-btn').addEventListener('click',()=>{
+    document.getElementById('history-page').style.display='none';
+    document.getElementById('dashboard').style.display='block';
+});
+
+document.getElementById('profile-btn').addEventListener('click',()=>{
+    document.getElementById('dashboard').style.display='none';
+    document.getElementById('profile-page').style.display='flex';
+    updateWithdrawHistory();
+});
+document.getElementById('profile-back-btn').addEventListener('click',()=>{
+    document.getElementById('profile-page').style.display='none';
+    document.getElementById('dashboard').style.display='block';
+});
+
+// Withdraw page
+document.getElementById('withdraw-btn').addEventListener('click',()=>{
+    document.getElementById('dashboard').style.display='none';
+    document.getElementById('withdraw-page').style.display='flex';
+});
+document.getElementById('withdraw-back-btn').addEventListener('click',()=>{
+    document.getElementById('withdraw-page').style.display='none';
+    document.getElementById('dashboard').style.display='block';
+});
+
+document.getElementById('withdraw-submit-btn').addEventListener('click',()=>{
+    const method=document.getElementById('payment-method').value;
+    const amount=parseFloat(document.getElementById('withdraw-amount').value);
+    const number=document.getElementById('payment-number').value.trim();
+
+    if(!amount || !number){
+        alert("সব ফিল্ড পূরণ করুন!");
+        return;
+    }
+    if((method==='Bkash' && amount<5)||(method==='Recharge' && amount<20)){
+        alert(`⚠️ Minimum withdraw limit: ${method==='Bkash'?'5৳':'20৳'}`);
+        return;
+    }
+    if(userBalance<amount){
+        alert("❌ আপনার ব্যালেন্স যথেষ্ট নেই!");
+        return;
+    }
+
+    userBalance-=amount;
+    withdrawCount++;
+    withdrawHistory.push(`${amount}৳ - ${method} - ${number}`);
+    localStorage.setItem('userBalance',userBalance.toFixed(2));
+    localStorage.setItem('withdrawCount',withdrawCount);
+    localStorage.setItem('withdrawHistory',JSON.stringify(withdrawHistory));
+    updateBalance(0);
+    updateWithdrawHistory();
+    alert(`✅ Withdraw Success: ${amount}৳ via ${method}`);
+    document.getElementById('withdraw-amount').value='';
+    document.getElementById('payment-number').value='';
+});
+
+// Video buttons
+document.querySelectorAll('.video-btn').forEach((btn,index)=>{
+    btn.addEventListener('click',()=>{
+        const videoLink = btn.getAttribute('data-video').replace("youtu.be","www.youtube.com/embed").split("?")[0];
+        const videoFrame=document.getElementById("videoFrame");
+        videoFrame.src=videoLink+"?autoplay=1";
+        videoFrame.style.display="block";
+        let timeLeft=300;
+        const countdownEl=document.getElementById('countdown');
+        clearInterval(window.countdownInterval);
+        window.countdownInterval=setInterval(()=>{
+            timeLeft--;
+            let minutes=Math.floor(timeLeft/60);
+            let seconds=timeLeft%60;
+            countdownEl.innerText=`ভিডিও দেখুন: ${minutes}:${seconds<10?'0'+seconds:seconds} বাকি`;
+            if(timeLeft<=0){
+                clearInterval(window.countdownInterval);
+                countdownEl.innerText="ভিডিও শেষ!";
+                videosWatched.push(`ভিডিও ${index+1}`);
+                localStorage.setItem('videosWatched',JSON.stringify(videosWatched));
+                updateHistory();
+                updateBalance(0.30);
+            }
+        },1000);
+    });
+});
+
+// ================= Top Users Script =================
+const topUsers = [
+    {name: "সাঈদ", balance: 52},
+    {name: "রিদয়", balance: 51},
+    {name: "রিয়াদ", balance: 50},
+    {name: "মারুফ", balance: 48},
+    {name: "জাহিদ", balance: 23}
+];
+
+function updateTopUsers(){
+    const list = document.getElementById('topUsersList');
+    list.innerHTML = '';
+    topUsers.forEach(user=>{
+        const li = document.createElement('li');
+        li.style.background="#fff";
+        li.style.padding="10px";
+        li.style.marginBottom="10px";
+        li.style.borderRadius="10px";
+        li.style.boxShadow="0 2px 5px rgba(0,0,0,0.1)";
+        li.innerHTML = `<b>${user.name}</b> - ${user.balance}৳`;
+        list.appendChild(li);
+    });
+}
+
+// Top Users button (dashboard 4th grid item)
+document.querySelector('.grid-item:nth-child(4)').addEventListener('click',()=>{
+    document.getElementById('dashboard').style.display='none';
+    document.getElementById('top-users-page').style.display='flex';
+    updateTopUsers();
+});
+
+document.getElementById('top-users-back-btn').addEventListener('click',()=>{
+    document.getElementById('top-users-page').style.display='none';
+    document.getElementById('dashboard').style.display='block';
+});
+// =====================================================
+
+updateHistory();
+updateWithdrawHistory();
+</script>
+
+<!-- ✅ Adsterra Popup Ad Script -->
+<script type='text/javascript' src='//pl27686055.revenuecpmgate.com/db/a6/80/dba68085eb859102420e219415235464.js'></script>
+<!-- ✅ এখানে Adsterra Popup Ad যুক্ত করা হয়েছে -->
+
+</body>
+</html>
